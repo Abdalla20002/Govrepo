@@ -1,0 +1,24 @@
+"$env:USERPROFILE\.dotnet\tools\dotnet-ef.exe" migrations add UpdateMyModels
+"$env:USERPROFILE\.dotnet\tools\dotnet-ef.exe" database update
+
+{
+  "email": "admin@test.com",
+  "password": "p@ssw0rd",
+  "role": "Admin"
+}
+
+"Authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NzI3MTI1MzAsImlhdCI6MTc3MjcwODkzMCwiRW1haWwiOiJhZG1pbkB0ZXN0LmNvbSIsInJvbGUiOiJBZG1pbiIsIm5iZiI6MTc3MjcwODkzMH0.RM23OiJOZ0Bh2jDDJVfpM058JPUsDYgZ3fj--pm4FSM"
+
+Data Source=DESKTOP-FNDMMRH\MSSQLSERVER01;Integrated Security=True;Persist Security Info=False;Pooling=False;MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=True;Application Name="SQL Server Management Studio";Command Timeout=0
+
+# Remove the failed migration (the one from 20260220...)
+dotnet ef migrations remove
+
+# If it complains "No migrations to remove" → manually delete the Migrations folder
+# (or just the .cs and .Designer.cs files inside it)
+
+# Create a brand new migration with the fixed model
+dotnet ef migrations add InitialCreate_Fixed_IdentityLengths
+
+# Apply it (this should now succeed)
+dotnet ef database update

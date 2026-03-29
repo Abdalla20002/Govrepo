@@ -1,0 +1,11 @@
+{
+	"folders": [
+		{
+			"path": "MyPrimeApp.Client"
+		},
+		{
+			"path": "MyPrimeApp.Server"
+		}
+	],
+	"settings": {}
+}
